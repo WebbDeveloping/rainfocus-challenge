@@ -1,0 +1,131 @@
+@use "sass:color";
+@use "variables" as *;
+@use "mixins" as *;
+
+.module {
+  display: flex;
+  flex-direction: column;
+  gap: $space-section;
+  padding-top: $space-section;
+  border-top: 0.0625rem solid $color-border;
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  gap: $space-section;
+}
+
+.headingIcon {
+  flex-shrink: 0;
+  width: $module-icon-size;
+  height: $module-icon-size;
+}
+
+.headingTitle {
+  flex: 1;
+  @include type-h3;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+  container-type: inline-size;
+  container-name: guide-step;
+}
+
+.stepLabel {
+  @include type-admin;
+}
+
+.stepIndex {
+  font-weight: $font-weight-bold;
+  color: $color-text-header;
+}
+
+.settingsRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 2rem;
+  min-height: $card-height;
+  padding: 1rem 1.5rem;
+  border: 0.0625rem solid $color-border;
+  border-radius: $radius-sm;
+  background: $color-surface;
+}
+
+.setting {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 0 1 13.8125rem;
+  min-width: min(13.8125rem, 100%);
+  padding: 0.5rem;
+  border-radius: $radius-sm;
+}
+
+.settingLink {
+  &:hover {
+    background: color.change($color-primary, $alpha: 0.04);
+  }
+
+  &:focus-visible {
+    outline: 0.125rem solid $color-primary;
+    outline-offset: 0.125rem;
+  }
+}
+
+.settingTitle {
+  @include type-h5;
+}
+
+.settingDescription {
+  @include type-description;
+}
+
+.cardGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem 1.5rem;
+  width: 100%;
+}
+
+@container guide-step (min-width: 33.75rem) {
+  .cardGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container guide-step (min-width: 56.25rem) {
+  .cardGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@include down(lg) {
+  .settingsRow {
+    gap: 1rem 1.5rem;
+  }
+}
+
+@include mobile {
+  .heading {
+    gap: 1rem;
+  }
+
+  .settingsRow {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    min-height: 0;
+    gap: 0.5rem;
+    padding: 1rem;
+  }
+
+  .setting {
+    flex-basis: auto;
+    width: 100%;
+  }
+}

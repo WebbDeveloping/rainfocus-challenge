@@ -1,0 +1,117 @@
+@use "sass:color";
+@use "variables" as *;
+@use "mixins" as *;
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1rem;
+  width: 100%;
+}
+
+.identity {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.logo {
+  position: relative;
+  flex-shrink: 0;
+  width: $event-logo-size;
+  height: $event-logo-size;
+  overflow: hidden;
+  border-radius: $radius-md;
+}
+
+.logoImage {
+  position: absolute;
+  width: 208.05%;
+  height: 138.78%;
+  max-width: none;
+  left: -54.02%;
+  top: -19.39%;
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.title {
+  @include type-h1;
+}
+
+.details {
+  @include type-body;
+}
+
+.edit {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: $radius-sm;
+  background: $color-primary;
+  cursor: pointer;
+  @include type-button;
+
+  &:hover {
+    background: color.adjust($color-primary, $lightness: -8%);
+  }
+
+  &:focus-visible {
+    outline: 0.125rem solid $color-grape-3;
+    outline-offset: 0.125rem;
+  }
+}
+
+.editIcon {
+  display: none;
+}
+
+@include down(lg) {
+  .logo {
+    width: 5rem;
+    height: 5rem;
+  }
+}
+
+@include mobile {
+  .header {
+    flex-wrap: nowrap;
+  }
+
+  .title {
+    @include type-h3;
+  }
+
+  .edit {
+    width: $nav-item-height;
+    height: $nav-item-height;
+    padding: 0;
+  }
+
+  .editLabel {
+    @include visually-hidden;
+  }
+
+  .editIcon {
+    display: block;
+  }
+}
+
+@include down(sm) {
+  .logo {
+    width: 4rem;
+    height: 4rem;
+  }
+}

@@ -1,0 +1,73 @@
+@use "sass:map";
+@use "variables" as *;
+@forward "typography";
+
+$breakpoints: (
+  "sm": $breakpoint-sm,
+  "md": $breakpoint-md,
+  "lg": $breakpoint-lg,
+  "xl": $breakpoint-xl,
+  "xxl": $breakpoint-xxl,
+);
+
+@function bp($name) {
+  @if not map.has-key($breakpoints, $name) {
+    @error "Unknown breakpoint `#{$name}`. Use sm, md, lg, xl, or xxl.";
+  }
+
+  @return map.get($breakpoints, $name);
+}
+
+@mixin up($name) {
+  @media (min-width: bp($name)) {
+    @content;
+  }
+}
+
+@mixin down($name) {
+  @media (max-width: bp($name) - 0.0625rem) {
+    @content;
+  }
+}
+
+@mixin between($min, $max) {
+  @media (min-width: bp($min)) and (max-width: bp($max) - 0.0625rem) {
+    @content;
+  }
+}
+
+@mixin nav-collapsed {
+  @include down(lg) {
+    @content;
+  }
+}
+
+@mixin nav-expanded {
+  @include up(lg) {
+    @content;
+  }
+}
+
+@mixin mobile {
+  @include down(md) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @include up(md) {
+    @content;
+  }
+}
+
+@mixin visually-hidden {
+  position: absolute;
+  width: 0.0625rem;
+  height: 0.0625rem;
+  padding: 0;
+  margin: -0.0625rem;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

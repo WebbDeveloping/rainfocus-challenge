@@ -1,0 +1,77 @@
+@use "sass:color";
+@use "variables" as *;
+@use "mixins" as *;
+
+.shell {
+  display: grid;
+  grid-template-columns: $nav-width minmax(0, 1fr);
+  min-height: 100vh;
+  min-width: $breakpoint-mobile;
+}
+
+.main {
+  position: relative;
+  min-width: 0;
+  background: $color-surface;
+}
+
+.menuToggle {
+  display: none;
+}
+
+.backdrop {
+  display: none;
+}
+
+@include nav-collapsed {
+  .shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .main {
+    padding-top: 3.5rem;
+  }
+
+  .menuToggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 10;
+    width: $nav-item-height;
+    height: $nav-item-height;
+    border: 0.0625rem solid $color-border;
+    border-radius: 0.25rem;
+    background: $color-surface;
+    color: $color-text-header;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 0.125rem solid $color-primary;
+      outline-offset: 0.125rem;
+    }
+  }
+
+  .backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 15;
+    border: 0;
+    background: color.change($color-text-header, $alpha: 0.4);
+    cursor: pointer;
+  }
+}
+
+@include between(md, lg) {
+  .main {
+    padding-top: 4rem;
+  }
+
+  .menuToggle {
+    top: 1rem;
+    left: 1rem;
+  }
+}

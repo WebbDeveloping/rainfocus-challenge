@@ -1,0 +1,76 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  height: 100%;
+}
+
+html,
+body {
+  max-width: 100%;
+}
+
+body {
+  min-height: 100%;
+  min-width: $breakpoint-mobile;
+  background: $color-surface;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  @include type-admin;
+}
+
+h1 {
+  @include type-h1;
+}
+
+h2 {
+  @include type-h2;
+}
+
+h3 {
+  @include type-h3;
+}
+
+h4 {
+  @include type-admin;
+  font-weight: $font-weight-semibold;
+  color: $color-text-header;
+}
+
+h5 {
+  @include type-h5;
+}
+
+p {
+  @include type-body;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input {
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+button {
+  color: inherit;
+  background: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}

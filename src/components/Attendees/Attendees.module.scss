@@ -1,0 +1,329 @@
+@use "sass:color";
+@use "variables" as *;
+@use "mixins" as *;
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+  flex: 1;
+
+  h2 {
+    @include type-h2;
+  }
+
+  p {
+    @include type-body;
+    max-width: 52ch;
+  }
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+.search,
+.filter {
+  min-width: 0;
+}
+
+.search input,
+.filter select {
+  width: 100%;
+  padding: 0.625rem 0.75rem;
+  border: 0.0625rem solid $color-border;
+  border-radius: $radius-sm;
+  background: $color-surface;
+  color: $color-text-body;
+  @include type-admin;
+
+  &:focus-visible {
+    outline: 0.125rem solid $color-grape-3;
+    outline-offset: 0.125rem;
+  }
+}
+
+.filter {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.filterLabel {
+  @include type-h5;
+}
+
+.search input {
+  height: 2.625rem;
+}
+
+.filter select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath fill='%23444444' d='M1.4.6 6 5.2 10.6.6 12 2 6 8 0 2z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  padding-right: 2.25rem;
+}
+
+.count {
+  @include type-admin;
+  color: $color-text-muted;
+}
+
+.tableWrap {
+  overflow-x: auto;
+  border: 0.0625rem solid $color-border;
+  border-radius: $radius-sm;
+}
+
+.table {
+  width: 100%;
+  min-width: 50rem;
+  border-collapse: collapse;
+
+  th,
+  td {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    vertical-align: middle;
+    @include type-admin;
+  }
+
+  thead th {
+    background: $color-search;
+    color: $color-text-muted;
+    font-weight: $font-weight-semibold;
+    white-space: nowrap;
+  }
+
+  tbody th {
+    font-weight: $font-weight-semibold;
+    color: $color-text-header;
+  }
+
+  tbody tr + tr {
+    border-top: 0.0625rem solid $color-border;
+  }
+
+  tbody tr:hover {
+    background: color.change($color-primary, $alpha: 0.03);
+  }
+}
+
+.name,
+.email {
+  display: block;
+}
+
+.email {
+  margin-top: 0.125rem;
+  font-weight: $font-weight-regular;
+  color: $color-text-muted;
+}
+
+.empty {
+  text-align: center;
+  color: $color-text-muted;
+}
+
+.actions {
+  text-align: right;
+  width: 1%;
+  white-space: nowrap;
+}
+
+.editLink {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: $color-primary;
+  font-weight: $font-weight-semibold;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    outline: 0.125rem solid $color-grape-3;
+    outline-offset: 0.125rem;
+  }
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.5rem;
+  border-radius: 62.4375rem;
+  font-size: $font-size-caption;
+  font-weight: $font-weight-semibold;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.registered {
+  background: color.change($color-primary, $alpha: 0.08);
+  color: $color-primary;
+}
+
+.pending {
+  background: color.change($color-berry, $alpha: 0.1);
+  color: $color-berry;
+}
+
+.muted {
+  background: $color-search;
+  color: $color-text-muted;
+}
+
+.form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.profile {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.profileMeta,
+.profileEmail {
+  @include type-admin;
+}
+
+.profileEmail {
+  color: $color-text-muted;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  padding: 1rem;
+  border: 0.0625rem solid $color-border;
+  border-radius: $radius-sm;
+
+  dt {
+    margin-bottom: 0.25rem;
+    @include type-h5;
+  }
+
+  dd {
+    @include type-admin;
+  }
+}
+
+.order,
+.tasks {
+  h3 {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+    @include type-h5;
+
+    span {
+      font-family: $font-sans;
+      font-weight: $font-weight-regular;
+      color: $color-text-muted;
+    }
+  }
+
+  p,
+  li {
+    @include type-admin;
+  }
+}
+
+.tasks ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.tasks li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.taskMark {
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+  border: 0.0625rem solid $color-border;
+  border-radius: 50%;
+  background: $color-surface;
+}
+
+.taskDone {
+  border-color: $color-primary;
+  background: $color-primary;
+  box-shadow: inset 0 0 0 0.1875rem $color-surface;
+}
+
+.taskLabelDone {
+  color: $color-text-muted;
+}
+
+.srOnly {
+  @include visually-hidden;
+}
+
+@include up(md) {
+  .filters {
+    grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(8.75rem, 1fr));
+    align-items: end;
+  }
+
+  .form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .wide {
+    grid-column: 1 / -1;
+  }
+
+  .facts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@include mobile {
+  .toolbar {
+    flex-direction: column;
+
+    button {
+      width: 100%;
+    }
+  }
+
+  .copy h2 {
+    @include type-h3;
+  }
+
+  .facts {
+    grid-template-columns: 1fr;
+  }
+}

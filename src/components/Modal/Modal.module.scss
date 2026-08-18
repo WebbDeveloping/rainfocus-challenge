@@ -1,0 +1,98 @@
+@use "sass:color";
+@use "variables" as *;
+@use "mixins" as *;
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 3rem 1rem;
+  overflow-y: auto;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: color.change($color-text-header, $alpha: 0.4);
+  cursor: pointer;
+}
+
+.dialog {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: min(35rem, 100%);
+  margin: auto;
+  border-radius: $radius-md;
+  background: $color-surface;
+  box-shadow: 0 1rem 3rem color.change($color-text-header, $alpha: 0.18);
+}
+
+.wide {
+  width: min(45rem, 100%);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem 0;
+}
+
+.title {
+  @include type-h3;
+}
+
+.close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: $radius-sm;
+  color: $color-text-muted;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+
+  &:hover {
+    background: $color-search;
+    color: $color-text-header;
+  }
+
+  &:focus-visible {
+    outline: 0.125rem solid $color-grape-3;
+    outline-offset: 0.125rem;
+  }
+}
+
+.body {
+  padding: 1.25rem 1.5rem;
+}
+
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding: 0 1.5rem 1.5rem;
+}
+
+@include mobile {
+  .overlay {
+    padding: 1rem;
+    align-items: stretch;
+  }
+
+  .dialog {
+    margin: 0;
+    min-height: 100%;
+    border-radius: $radius-md;
+  }
+}

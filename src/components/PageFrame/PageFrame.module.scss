@@ -1,0 +1,54 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: $space-header;
+  padding: $space-header $page-gutter;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  h2 {
+    @include type-h2;
+  }
+
+  p {
+    @include type-body;
+  }
+}
+
+@include down(xl) {
+  .page {
+    padding: 2.25rem 2.5rem 3rem;
+  }
+}
+
+@include down(lg) {
+  .page {
+    padding: 2rem;
+    gap: 2.25rem;
+  }
+}
+
+@include mobile {
+  .page {
+    padding: 1.5rem 1rem 2.5rem;
+    gap: 2rem;
+  }
+
+  .intro h2 {
+    @include type-h3;
+  }
+}
+
+@include down(sm) {
+  .page {
+    padding: 1.25rem 1rem 2rem;
+    gap: 1.5rem;
+  }
+}

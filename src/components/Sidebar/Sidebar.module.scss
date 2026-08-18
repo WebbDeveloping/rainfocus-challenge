@@ -1,0 +1,268 @@
+@use "sass:color";
+@use "variables" as *;
+@use "mixins" as *;
+
+.sidebar {
+  display: grid;
+  grid-template-columns: $nav-rail-width $nav-panel-width;
+  width: $nav-width;
+  min-height: 100vh;
+  background: $color-surface;
+}
+
+.rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  width: $nav-rail-width;
+  padding: 0.75rem $nav-rail-inset;
+  overflow: hidden;
+  border-right: 0.0625rem solid $color-border;
+  background: $color-surface;
+}
+
+.railTop {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: $nav-logo-width;
+}
+
+.navLogoLink {
+  display: flex;
+  line-height: 0;
+}
+
+.navLogo {
+  width: $nav-logo-width;
+  height: $nav-logo-height;
+}
+
+.org {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: $nav-logo-width;
+  height: $nav-org-height;
+  padding: 0.25rem 0.5rem 0.5rem;
+}
+
+.orgIcon {
+  width: $nav-thumb-size;
+  height: $nav-thumb-size;
+  border-radius: $radius-sm;
+  object-fit: cover;
+}
+
+.user {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: $nav-logo-width;
+  height: $nav-item-height;
+  padding: 0.25rem 0.5rem;
+}
+
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: $nav-thumb-size;
+  height: $nav-thumb-size;
+  border-radius: 50%;
+  background: $color-avatar;
+  color: $color-on-primary;
+  font-size: $font-size-body;
+  font-weight: $font-weight-regular;
+  line-height: $line-height-nav;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  width: $nav-panel-width;
+  padding: 0.75rem 0.5rem;
+  border-right: 0.0625rem solid $color-border;
+}
+
+.brand {
+  padding: 0.5rem 0.5rem 0.75rem;
+}
+
+.eventName {
+  @include type-nav-title;
+  white-space: nowrap;
+}
+
+.meta {
+  display: flex;
+  align-items: flex-start;
+  padding: 0 0.5rem 0.75rem;
+  white-space: nowrap;
+  @include type-meta;
+}
+
+.metaSep {
+  margin: 0 0.25rem;
+}
+
+.search {
+  padding: 0 0.5rem 0.75rem;
+}
+
+.searchLabel {
+  @include visually-hidden;
+}
+
+.searchField {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  width: 100%;
+  padding: 0.25rem;
+  border-radius: $radius-sm;
+  background: $color-search;
+}
+
+.searchIcon {
+  display: flex;
+  flex-shrink: 0;
+  width: $nav-search-icon;
+  height: $nav-search-icon;
+  align-items: center;
+  justify-content: center;
+
+  img {
+    width: 0.75rem;
+    height: 0.75rem;
+  }
+}
+
+.searchField input {
+  flex: 1;
+  min-width: 0;
+  height: $nav-search-icon;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  outline: none;
+  @include type-search;
+
+  &::placeholder {
+    color: $color-text-muted;
+  }
+
+  &:focus-visible {
+    box-shadow: none;
+  }
+
+  &::-webkit-search-decoration,
+  &::-webkit-search-cancel-button {
+    appearance: none;
+  }
+}
+
+.searchField:focus-within {
+  box-shadow: 0 0 0 0.125rem $color-grape-3;
+}
+
+.nav {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.navList {
+  list-style: none;
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: $nav-item-height;
+  padding: 0.5rem 0.75rem;
+  border-radius: $radius-md;
+  @include type-nav;
+
+  &:hover {
+    background: color.change($color-primary, $alpha: 0.04);
+  }
+
+  &:focus-visible {
+    outline: 0.125rem solid $color-primary;
+    outline-offset: -0.125rem;
+  }
+}
+
+.navItemActive {
+  background: color.change($color-primary, $alpha: 0.08);
+  color: $color-primary;
+
+  &:hover {
+    background: color.change($color-primary, $alpha: 0.08);
+  }
+}
+
+.navIcon {
+  flex-shrink: 0;
+  width: $nav-icon-size;
+  height: $nav-icon-size;
+  border-radius: 50%;
+  background: $color-text-muted;
+}
+
+.navIconActive {
+  background: $color-primary;
+}
+
+.subnav {
+  list-style: none;
+  padding: 0.25rem 0.75rem 0.75rem 3rem;
+
+  a {
+    display: flex;
+    align-items: flex-start;
+    padding: 0.5rem 0;
+    @include type-nav-sub;
+
+    &:hover {
+      color: $color-text-header;
+    }
+
+    &:focus-visible {
+      outline: 0.125rem solid $color-primary;
+      outline-offset: 0.125rem;
+    }
+  }
+
+  .subnavActive {
+    color: $color-primary;
+
+    &:hover {
+      color: $color-primary;
+    }
+  }
+}
+
+@include nav-collapsed {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 20;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    max-width: 100%;
+    transform: translateX(-100%);
+    transition: transform 0.2s ease;
+    box-shadow: none;
+  }
+
+  .open {
+    transform: translateX(0);
+    box-shadow: 0.5rem 0 1.5rem color.change($color-text-header, $alpha: 0.12);
+  }
+}

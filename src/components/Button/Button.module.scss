@@ -1,0 +1,46 @@
+@use "sass:color";
+@use "variables" as *;
+@use "mixins" as *;
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 1rem;
+  border-radius: $radius-sm;
+  cursor: pointer;
+  text-align: center;
+  white-space: nowrap;
+  @include type-button;
+
+  &:focus-visible {
+    outline: 0.125rem solid $color-grape-3;
+    outline-offset: 0.125rem;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+}
+
+.primary {
+  border: none;
+  background: $color-primary;
+  color: $color-on-primary;
+
+  &:hover:not(:disabled) {
+    background: color.adjust($color-primary, $lightness: -8%);
+  }
+}
+
+.secondary {
+  border: 0.0625rem solid $color-border;
+  background: $color-surface;
+  color: $color-primary;
+
+  &:hover:not(:disabled) {
+    border-color: $color-primary;
+    background: color.change($color-primary, $alpha: 0.04);
+  }
+}

@@ -1,0 +1,76 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-height: $card-height;
+  padding: 1.5rem 2rem;
+  border: 0.0625rem solid $color-border;
+  border-radius: $radius-sm;
+  background: $color-surface;
+
+  &:hover {
+    border-color: $color-primary;
+  }
+
+  &:focus-visible {
+    outline: 0.125rem solid $color-primary;
+    outline-offset: 0.125rem;
+  }
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: $card-icon-size;
+  height: $card-icon-size;
+  overflow: hidden;
+
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+.title {
+  @include type-h5;
+}
+
+.description {
+  @include type-description;
+}
+
+.add {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.addLabel {
+  @include type-description;
+  color: $color-text-header;
+  text-align: center;
+}
+
+@include down(lg) {
+  .card {
+    padding: 1.25rem 1.5rem;
+  }
+}
+
+@include mobile {
+  .card {
+    padding: 1.25rem 1rem;
+  }
+}

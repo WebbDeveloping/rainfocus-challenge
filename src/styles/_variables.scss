@@ -1,0 +1,76 @@
+// Brand
+$color-pink: #ed1a5d;
+$color-berry: #e71356;
+$color-primary: #5c00dc;
+$color-grape-3: #ab99ff;
+$color-on-primary: #ffffff;
+
+// Surfaces
+$color-surface: #ffffff;
+$color-border: #cbc6de;
+
+// Text
+$color-text-header: #222222;
+$color-text-body: #393551;
+$color-text: #444444;
+$color-text-muted: #767676;
+$color-search: #f5f5f5;
+$color-avatar: #444444;
+
+// Typography
+$font-sans: var(--font-sans), "Inter", sans-serif;
+$font-h5: var(--font-h5), "Open Sans", sans-serif;
+
+$font-size-h1: 2rem;
+$font-size-h2: 1.5rem;
+$font-size-h3: 1.25rem;
+$font-size-body: 1rem;
+$font-size-admin: 0.875rem;
+$font-size-h5: 0.8125rem;
+$font-size-caption: 0.75rem;
+$font-size-meta: 0.625rem;
+
+$font-weight-light: 300;
+$font-weight-regular: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+
+$letter-spacing-none: 0;
+
+$line-height-tight: 1;
+$line-height-auto: normal;
+$line-height-nav: 1.1375rem;
+$line-height-body: 1.5rem;
+
+$radius-sm: 0.25rem;
+$radius-md: 0.5rem;
+
+// Layout
+$nav-rail-width: 3.9375rem;
+$nav-rail-inset: 0.46875rem;
+$nav-panel-width: 13.4375rem;
+$nav-width: $nav-rail-width + $nav-panel-width;
+$nav-logo-width: 3rem;
+$nav-logo-height: 4rem;
+$nav-org-height: 2.75rem;
+$nav-item-height: 2.5rem;
+$nav-icon-size: 1.5rem;
+$nav-thumb-size: 2rem;
+$nav-search-icon: 1rem;
+$event-logo-size: 5.9375rem;
+$module-icon-size: 2.1875rem;
+$card-height: 7.5rem;
+$card-icon-size: 1.5rem;
+$page-gutter: 3rem;
+$space-header: 2.5rem;
+$space-section: 1.5rem;
+
+$breakpoint-mobile: 20rem;
+$breakpoint-sm: 30rem;
+$breakpoint-md: 48rem;
+$breakpoint-lg: 64rem;
+$breakpoint-xl: 80rem;
+$breakpoint-xxl: 90rem;
+
+$breakpoint-nav: $breakpoint-lg;

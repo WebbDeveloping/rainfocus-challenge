@@ -1,0 +1,118 @@
+@use "variables" as *;
+
+@mixin type-h1 {
+  font-family: $font-sans;
+  font-size: $font-size-h1;
+  font-weight: $font-weight-light;
+  line-height: $line-height-tight;
+  letter-spacing: $letter-spacing-none;
+  color: $color-text-header;
+}
+
+@mixin type-h2 {
+  font-family: $font-sans;
+  font-size: $font-size-h2;
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-tight;
+  letter-spacing: $letter-spacing-none;
+  color: $color-text-header;
+}
+
+@mixin type-h3 {
+  font-family: $font-sans;
+  font-size: $font-size-h3;
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-tight;
+  letter-spacing: $letter-spacing-none;
+  color: $color-text-header;
+}
+
+@mixin type-h5 {
+  font-family: $font-h5;
+  font-size: $font-size-h5;
+  font-weight: $font-weight-bold;
+  line-height: $line-height-tight;
+  letter-spacing: $letter-spacing-none;
+  color: $color-text-header;
+}
+
+@mixin type-body {
+  font-family: $font-sans;
+  font-size: $font-size-body;
+  font-weight: $font-weight-regular;
+  line-height: $line-height-body;
+  letter-spacing: $letter-spacing-none;
+  color: $color-text-body;
+}
+
+@mixin type-admin {
+  font-family: $font-sans;
+  font-size: $font-size-admin;
+  font-weight: $font-weight-regular;
+  line-height: $line-height-auto;
+  letter-spacing: $letter-spacing-none;
+  color: $color-text;
+}
+
+@mixin type-description {
+  font-family: $font-sans;
+  font-size: $font-size-caption;
+  font-weight: $font-weight-regular;
+  line-height: $line-height-auto;
+  letter-spacing: $letter-spacing-none;
+  color: $color-text-body;
+}
+
+@mixin type-button {
+  font-family: $font-sans;
+  font-size: $font-size-admin;
+  font-weight: $font-weight-bold;
+  line-height: $line-height-tight;
+  letter-spacing: $letter-spacing-none;
+  color: $color-on-primary;
+}
+
+@mixin type-nav {
+  font-family: $font-sans;
+  font-size: $font-size-admin;
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-nav;
+  letter-spacing: $letter-spacing-none;
+  color: $color-text-muted;
+}
+
+@mixin type-nav-title {
+  font-family: $font-sans;
+  font-size: $font-size-admin;
+  font-weight: $font-weight-semibold;
+  line-height: $line-height-nav;
+  letter-spacing: $letter-spacing-none;
+  color: $color-text-header;
+}
+
+@mixin type-nav-sub {
+  font-family: $font-sans;
+  font-size: $font-size-admin;
+  font-weight: $font-weight-semibold;
+  line-height: $font-size-admin;
+  letter-spacing: $letter-spacing-none;
+  color: $color-text-muted;
+}
+
+@mixin type-meta {
+  font-family: $font-sans;
+  font-size: $font-size-meta;
+  font-weight: $font-weight-medium;
+  line-height: $line-height-nav;
+  letter-spacing: $letter-spacing-none;
+  color: $color-text-muted;
+}
+
+@mixin type-search {
+  font-family: $font-sans;
+  font-size: $font-size-meta;
+  font-weight: $font-weight-semibold;
+  line-height: $font-size-meta;
+  letter-spacing: $letter-spacing-none;
+  color: $color-text-body;
+}

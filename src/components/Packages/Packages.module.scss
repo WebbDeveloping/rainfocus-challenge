@@ -1,0 +1,201 @@
+@use "sass:color";
+@use "variables" as *;
+@use "mixins" as *;
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+  flex: 1;
+
+  h2 {
+    @include type-h2;
+  }
+
+  p {
+    @include type-body;
+    max-width: 52ch;
+  }
+}
+
+.tableWrap {
+  overflow-x: auto;
+  border: 0.0625rem solid $color-border;
+  border-radius: $radius-sm;
+}
+
+.table {
+  width: 100%;
+  min-width: 53.75rem;
+  border-collapse: collapse;
+
+  th,
+  td {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    vertical-align: middle;
+    @include type-admin;
+  }
+
+  thead th {
+    background: $color-search;
+    color: $color-text-muted;
+    font-weight: $font-weight-semibold;
+    white-space: nowrap;
+  }
+
+  tbody th {
+    font-weight: $font-weight-semibold;
+    color: $color-text-header;
+  }
+
+  tbody tr + tr {
+    border-top: 0.0625rem solid $color-border;
+  }
+
+  tbody tr:hover {
+    background: color.change($color-primary, $alpha: 0.03);
+  }
+}
+
+.name,
+.summary {
+  display: block;
+}
+
+.summary {
+  margin-top: 0.125rem;
+  font-weight: $font-weight-regular;
+  color: $color-text-muted;
+}
+
+.actions {
+  text-align: right;
+  width: 1%;
+  white-space: nowrap;
+}
+
+.editLink {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: $color-primary;
+  font-weight: $font-weight-semibold;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    outline: 0.125rem solid $color-grape-3;
+    outline-offset: 0.125rem;
+  }
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.5rem;
+  border-radius: 62.4375rem;
+  font-size: $font-size-caption;
+  font-weight: $font-weight-semibold;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.active,
+.public {
+  background: color.change($color-primary, $alpha: 0.08);
+  color: $color-primary;
+}
+
+.soldOut {
+  background: color.change($color-berry, $alpha: 0.1);
+  color: $color-berry;
+}
+
+.muted {
+  background: $color-search;
+  color: $color-text-muted;
+}
+
+.form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.fieldset {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+.fieldset legend {
+  margin-bottom: 0.5rem;
+  @include type-h5;
+}
+
+.checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  @include type-admin;
+  cursor: pointer;
+
+  input {
+    width: 1rem;
+    height: 1rem;
+    accent-color: $color-primary;
+  }
+}
+
+.srOnly {
+  @include visually-hidden;
+}
+
+@include up(md) {
+  .form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .wide {
+    grid-column: 1 / -1;
+  }
+}
+
+@include mobile {
+  .toolbar {
+    flex-direction: column;
+
+    button {
+      width: 100%;
+    }
+  }
+
+  .copy h2 {
+    @include type-h3;
+  }
+}
