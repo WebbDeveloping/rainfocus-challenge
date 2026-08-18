@@ -22,7 +22,11 @@ export const metadata: Metadata = {
   description: "RainFocus UI challenge",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
     <html lang="en" className={`${inter.variable} ${openSans.variable} ${inter.className}`}>
       <body>
